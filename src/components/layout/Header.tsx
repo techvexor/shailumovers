@@ -94,23 +94,6 @@ const Header = () => {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center space-x-3">
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white font-semibold h-10 px-4"
-                onClick={() => (window.location.href = "tel:+917011638761")}
-              >
-                <Phone className="w-4 h-4 mr-1" />
-                Call Now
-              </Button>
-              <Button
-                size="sm"
-                className="bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold h-10 px-4"
-                onClick={() => (window.location.href = "/get-quote")}
-              >
-                Get Quote
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
             </div>
 
             {/* Mobile menu button */}
