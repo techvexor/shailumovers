@@ -1,48 +1,49 @@
-import { Home, Building2, Package, Truck, Users, Shield, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 
 const services = [
   {
-    icon: Home,
     title: "Home Shifting",
     description: "Complete household relocation with careful packing and safe transport of all belongings.",
     color: "bg-orange-50 text-brand-orange",
     link: "/home-shifting",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80",
   },
   {
-    icon: Building2,
     title: "Office Relocation",
     description: "Professional office moving services with minimal downtime for your business.",
     color: "bg-blue-50 text-brand-teal",
     link: "/office-relocation",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80",
   },
   {
-    icon: Package,
     title: "Packing Services",
     description: "Expert packing with quality materials to ensure the safety of your items.",
     color: "bg-purple-50 text-purple-600",
     link: "/packing-services",
+    image: "https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=400&q=80",
   },
   {
-    icon: Truck,
     title: "Local Transport",
     description: "Reliable local delivery and transport services for goods of all sizes.",
     color: "bg-green-50 text-green-600",
     link: "/local-transport",
+    image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=400&q=80",
   },
   {
-    icon: Users,
     title: "Loading & Unloading",
     description: "Professional team for safe loading, transport, and unloading of your items.",
     color: "bg-pink-50 text-pink-600",
     link: "/loading-unloading",
+    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80",
   },
   {
-    icon: Shield,
     title: "Storage Solutions",
     description: "Secure temporary storage facilities for your belongings during transition.",
     color: "bg-indigo-50 text-indigo-600",
     link: "/storage-solutions",
+    image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=400&q=80",
   },
 ];
 
@@ -63,31 +64,36 @@ const Services = () => {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <Card
-                key={index}
-                className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 border-gray-100 hover:border-brand-orange"
-              >
-                <CardContent className="p-6">
-                  <div className={`${service.color} w-16 h-16 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className="w-8 h-8" />
+          {services.map((service, index) => (
+            <Link key={index} to={service.link} className="block">
+              <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 border-gray-100 hover:border-brand-orange overflow-hidden h-full">
+                {/* Service Image */}
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                  <div className={`absolute bottom-3 left-3 ${service.color} px-3 py-1.5 rounded-lg text-xs font-bold backdrop-blur-sm`}>
+                    {service.title}
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-brand-navy mb-3 group-hover:text-brand-orange transition-colors">
+                </div>
+                <CardContent className="p-6">
+                  <h3 className="font-display text-xl font-bold text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
                     {service.title}
                   </h3>
-                  <p className="font-body text-gray-600 mb-4 leading-relaxed">
+                  <p className="font-body text-gray-600 mb-4 leading-relaxed text-sm">
                     {service.description}
                   </p>
-                  <a href={service.link} className="inline-flex items-center text-brand-orange font-semibold group-hover:gap-2 transition-all">
+                  <span className="inline-flex items-center text-brand-orange font-semibold text-sm group-hover:gap-2 transition-all">
                     Learn More
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </a>
+                  </span>
                 </CardContent>
               </Card>
-            );
-          })}
+            </Link>
+          ))}
         </div>
 
         {/* CTA */}
@@ -95,13 +101,13 @@ const Services = () => {
           <p className="font-body text-lg text-gray-600 mb-4">
             Don't see what you're looking for? We offer customized solutions.
           </p>
-          <button
+          <Link
+            to="/contact"
             className="inline-flex items-center font-body font-semibold text-brand-navy hover:text-brand-orange text-lg border-b-2 border-brand-navy hover:border-brand-orange transition-colors pb-1"
-            onClick={() => window.location.href = '/contact'}
           >
             Contact us for custom requirements
             <ArrowRight className="w-5 h-5 ml-2" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

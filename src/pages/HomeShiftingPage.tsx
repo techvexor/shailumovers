@@ -2,6 +2,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import PageHero from "@/components/common/PageHero";
 import CTABanner from "@/components/common/CTABanner";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 import {
   Home,
   PackageCheck,
@@ -258,13 +259,13 @@ const HomeShiftingPage = () => {
                     </li>
                   ))}
                 </ul>
-                <button
+                <Link
+                  to="/get-quote"
                   className="w-full bg-brand-navy hover:bg-brand-navy/90 text-white font-semibold py-3 rounded-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-2"
-                  onClick={() => (window.location.href = "/get-quote")}
                 >
                   Get Quote
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </Link>
               </div>
             ))}
           </div>

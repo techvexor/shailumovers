@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Menu, Phone, X, ChevronDown, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useNavigate } from "react-router-dom";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const navigate = useNavigate();
 
   const serviceLinks = [
     { name: "Home Shifting", href: "/home-shifting" },
@@ -30,21 +32,21 @@ const Header = () => {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <a href="/" className="flex items-center">
+              <Link to="/" className="flex items-center">
                 <span className="text-3xl font-display font-bold text-brand-navy">
                   Shailu Movers
                 </span>
-              </a>
+              </Link>
             </div>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-6">
-              <a
-                href="/"
+              <Link
+                to="/"
                 className="text-sm font-body font-medium text-brand-charcoal hover:text-brand-orange transition-colors duration-200"
               >
                 Home
-              </a>
+              </Link>
 
               {/* Services Dropdown */}
               <div
@@ -61,34 +63,34 @@ const Header = () => {
 
                 {servicesDropdown && (
                   <div className="absolute top-full left-0 mt-1 w-64 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50 animate-fade-up">
-                    <a
-                      href="/services"
+                    <Link
+                      to="/services"
                       className="flex items-center justify-between px-4 py-2.5 text-sm font-body font-semibold text-brand-navy hover:bg-brand-cream hover:text-brand-orange transition-colors border-b border-gray-100"
                     >
                       All Services
                       <ArrowRight className="w-4 h-4" />
-                    </a>
+                    </Link>
                     {serviceLinks.map((link) => (
-                      <a
+                      <Link
                         key={link.name}
-                        href={link.href}
+                        to={link.href}
                         className="block px-4 py-2.5 text-sm font-body text-brand-charcoal hover:bg-brand-cream hover:text-brand-orange transition-colors"
                       >
                         {link.name}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}
               </div>
 
               {navigation.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
+                  to={item.href}
                   className="text-sm font-body font-medium text-brand-charcoal hover:text-brand-orange transition-colors duration-200"
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -118,13 +120,13 @@ const Header = () => {
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-gray-200 bg-white max-h-[80vh] overflow-y-auto">
             <div className="container mx-auto px-4 py-4 space-y-1">
-              <a
-                href="/"
+              <Link
+                to="/"
                 className="block text-base font-body font-medium text-brand-charcoal hover:text-brand-orange py-3 px-3 rounded-lg hover:bg-brand-cream transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Home
-              </a>
+              </Link>
 
               {/* Mobile Services */}
               <div>
@@ -139,36 +141,36 @@ const Header = () => {
                 </button>
                 {mobileServicesOpen && (
                   <div className="pl-4 space-y-1 mt-1">
-                    <a
-                      href="/services"
+                    <Link
+                      to="/services"
                       className="block text-sm font-body font-semibold text-brand-navy py-2.5 px-3 rounded-lg hover:bg-brand-cream hover:text-brand-orange transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       All Services →
-                    </a>
+                    </Link>
                     {serviceLinks.map((link) => (
-                      <a
+                      <Link
                         key={link.name}
-                        href={link.href}
+                        to={link.href}
                         className="block text-sm font-body text-brand-charcoal py-2.5 px-3 rounded-lg hover:bg-brand-cream hover:text-brand-orange transition-colors"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         {link.name}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}
               </div>
 
               {navigation.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
+                  to={item.href}
                   className="block text-base font-body font-medium text-brand-charcoal hover:text-brand-orange py-3 px-3 rounded-lg hover:bg-brand-cream transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
 
               <div className="pt-4 space-y-3 border-t border-gray-200">
@@ -184,7 +186,7 @@ const Header = () => {
                   className="w-full bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold h-14"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    window.location.href = "/get-quote";
+                    navigate("/get-quote");
                   }}
                 >
                   Get Free Quote
@@ -227,7 +229,7 @@ const Header = () => {
           </Button>
           <Button
             className="bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold h-12"
-            onClick={() => (window.location.href = "/get-quote")}
+            onClick={() => navigate("/get-quote")}
           >
             Quote
           </Button>

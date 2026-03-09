@@ -2,6 +2,7 @@ import PageLayout from "@/components/layout/PageLayout";
 import PageHero from "@/components/common/PageHero";
 import CTABanner from "@/components/common/CTABanner";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 import {
   Truck,
   MapPin,
@@ -138,12 +139,12 @@ const LocalTransportPage = () => {
                       </span>
                     </div>
                   </div>
-                  <button
-                    className="w-full mt-4 bg-brand-navy hover:bg-brand-navy/90 text-white font-semibold py-3 rounded-lg transition-all duration-200 hover:scale-105"
-                    onClick={() => (window.location.href = "/get-quote")}
+                  <Link
+                    to="/get-quote"
+                    className="w-full mt-4 bg-brand-navy hover:bg-brand-navy/90 text-white font-semibold py-3 rounded-lg transition-all duration-200 hover:scale-105 block text-center"
                   >
                     Book This Vehicle
-                  </button>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
