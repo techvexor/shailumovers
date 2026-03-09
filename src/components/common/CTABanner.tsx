@@ -1,7 +1,9 @@
 import { ArrowRight, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const CTABanner = () => {
+  const navigate = useNavigate();
   return (
     <section className="py-16 lg:py-20 bg-gradient-to-r from-brand-navy via-[#1e3a5f] to-brand-navy relative overflow-hidden">
       {/* Decorative */}
@@ -21,7 +23,7 @@ const CTABanner = () => {
             <Button
               size="lg"
               className="bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold h-14 px-8 text-base shadow-2xl shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 hover:scale-105 group rounded-full"
-              onClick={() => (window.location.href = "/get-quote")}
+              onClick={() => navigate("/get-quote")}
             >
               Get Free Quote
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />

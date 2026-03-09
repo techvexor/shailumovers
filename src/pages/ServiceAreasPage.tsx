@@ -3,6 +3,7 @@ import PageHero from "@/components/common/PageHero";
 import CTABanner from "@/components/common/CTABanner";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, ArrowRight, CheckCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const serviceAreas = [
   {
@@ -168,8 +169,8 @@ const ServiceAreasPage = () => {
                       ))}
                     </div>
                   </div>
-                  <a
-                    href="/get-quote"
+                  <Link
+                    to="/get-quote"
                     className="inline-flex items-center text-brand-orange font-semibold group-hover:gap-2 transition-all text-sm"
                   >
                     Get Quote for {area.city}

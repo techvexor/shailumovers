@@ -1,4 +1,5 @@
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Linkedin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -10,11 +11,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Company Info */}
           <div>
-            <a href="/" className="inline-block">
+            <Link to="/" className="inline-block">
               <h3 className="font-display text-3xl font-bold mb-6">
                 Shailu Movers
               </h3>
-            </a>
+            </Link>
             <p className="font-body text-gray-300 mb-6 leading-relaxed">
               Your trusted partner for stress-free home shifting and transport services. 
               Safe, reliable, and affordable moving solutions.
@@ -53,40 +54,40 @@ const Footer = () => {
             <h4 className="font-display text-xl font-bold mb-6">Our Services</h4>
             <ul className="space-y-3">
               <li>
-                <a href="/home-shifting" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/home-shifting" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Home Shifting
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/office-relocation" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/office-relocation" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Office Relocation
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/packing-services" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/packing-services" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Packing Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/local-transport" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/local-transport" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Local Transport
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/loading-unloading" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/loading-unloading" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Loading & Unloading
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/storage-solutions" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/storage-solutions" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Storage Solutions
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -96,40 +97,40 @@ const Footer = () => {
             <h4 className="font-display text-xl font-bold mb-6">Quick Links</h4>
             <ul className="space-y-3">
               <li>
-                <a href="/about" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/about" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/services" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/services" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Our Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/service-areas" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/service-areas" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Service Areas
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/testimonials" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/testimonials" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Testimonials
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/get-quote" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/get-quote" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Get Quote
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/contact" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
+                <Link to="/contact" className="font-body text-gray-300 hover:text-brand-orange transition-colors duration-300 flex items-center gap-1 group">
                   <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   Contact Us
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
