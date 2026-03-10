@@ -103,10 +103,10 @@ const HomeShiftingPage = () => {
             <div className="inline-block bg-brand-orange/10 text-brand-orange font-semibold px-4 py-2 rounded-full text-sm mb-4">
               WHAT WE OFFER
             </div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Comprehensive Home Shifting Solutions
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               From 1 BHK to villas, we handle every type of household move with
               the utmost care and professionalism.
             </p>
@@ -142,10 +142,10 @@ const HomeShiftingPage = () => {
       <section className="py-16 lg:py-20 bg-gradient-to-br from-brand-cream via-white to-brand-cream">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Our Home Shifting Process
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               A streamlined 5-step process that ensures your move is smooth,
               organized, and stress-free.
             </p>
@@ -180,10 +180,10 @@ const HomeShiftingPage = () => {
       <section className="py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Transparent Pricing
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               No hidden charges. Get an upfront quote before you commit.
             </p>
           </div>

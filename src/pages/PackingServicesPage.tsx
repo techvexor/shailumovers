@@ -90,10 +90,10 @@ const PackingServicesPage = () => {
             <div className="inline-block bg-purple-50 text-purple-600 font-semibold px-4 py-2 rounded-full text-sm mb-4">
               PACKING SOLUTIONS
             </div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Packing for Every Need
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               Whether it's a single fragile vase or an entire household, our
               packing experts have it covered.
             </p>
@@ -135,7 +135,7 @@ const PackingServicesPage = () => {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-6">
                 Premium Packing Materials
               </h2>
-              <p className="font-body text-lg text-gray-600 mb-8 leading-relaxed">
+              <p className="font-body text-base text-gray-500 mb-8 leading-relaxed">
                 We use only the highest quality packing materials — no
                 second-hand or recycled boxes. Your belongings deserve the best
                 protection.

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Target, Eye, Award, Users } from "lucide-react";
+import { Target, Eye, Award } from "lucide-react";
 
 const About = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -51,68 +51,69 @@ const About = () => {
   }, [equipmentCards.length]);
 
   return (
-    <section id="about" className="py-24 lg:py-32 bg-white">
+    <section id="about" className="py-20 lg:py-28 bg-white">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Story Section */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-24">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20">
           {/* Image */}
           <div className="relative">
-            <div className="rounded-3xl overflow-hidden shadow-2xl">
+            <div className="rounded-3xl overflow-hidden shadow-xl">
               <img
                 src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=800&q=80"
                 alt="Professional moving team"
-                className="w-full h-[500px] object-cover"
+                className="w-full h-[480px] object-cover"
               />
             </div>
             {/* Decorative Element */}
-            <div className="absolute -bottom-8 -right-8 bg-brand-orange w-32 h-32 rounded-full opacity-10 -z-10"></div>
-            <div className="absolute -top-8 -left-8 bg-brand-teal w-24 h-24 rounded-full opacity-10 -z-10"></div>
+            <div className="absolute -bottom-6 -right-6 bg-brand-orange/5 w-32 h-32 rounded-full -z-10"></div>
+            <div className="absolute -top-6 -left-6 bg-brand-teal/5 w-24 h-24 rounded-full -z-10"></div>
           </div>
 
           {/* Content */}
           <div>
-            <div className="inline-block bg-brand-orange/10 text-brand-orange font-semibold px-4 py-2 rounded-full text-sm mb-6">
-              OUR STORY
+            <div className="inline-flex items-center gap-2 bg-brand-orange/[0.08] rounded-full px-4 py-1.5 mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+              <span className="font-body text-xs font-semibold uppercase tracking-[0.15em] text-brand-orange">About Us</span>
             </div>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-6">
-              Trusted Moving Partners Since 2008
+            <h2 className="font-display text-3xl md:text-4xl lg:text-[42px] font-bold text-brand-navy mb-6 leading-[1.1] tracking-tight">
+              Moving People Forward Since 2014
             </h2>
-            <div className="space-y-4 font-body text-lg text-gray-600 leading-relaxed">
+            <div className="space-y-4 font-body text-[15px] text-brand-gray leading-relaxed">
               <p>
-                What started as a small family business with a single truck has grown into 
-                one of the most trusted moving companies in Maharashtra. Our founder, Shailu, 
-                started this business with a simple mission: to make moving stress-free for everyone.
+                Founded in Noida, <strong className="text-brand-charcoal">Shailu Movers</strong> has grown from a small local 
+                moving company to one of Delhi NCR's most trusted relocation services, serving 
+                over 500 families and businesses.
               </p>
               <p>
-                Today, we're proud to have helped over 2,800 families and businesses relocate 
-                safely and efficiently. Our team of 25+ trained professionals treats every move 
-                with the same care and attention we'd give our own belongings.
+                Our team of trained professionals treats every move with the same level of care 
+                and attention, whether it's a studio apartment or a large corporate office. 
+                We believe in transparent pricing, timely service, and zero damage guarantees.
               </p>
               <p>
-                We believe moving is more than just transporting items from point A to point B. 
-                It's about helping people transition to new chapters in their lives with confidence 
-                and peace of mind.
+                With a modern fleet of GPS-tracked vehicles, premium packing materials, and 
+                comprehensive insurance coverage, we ensure your belongings reach safely 
+                every single time.
               </p>
             </div>
 
             {/* Awards/Certifications */}
             <div className="grid grid-cols-2 gap-4 mt-8">
               <div className="flex items-center gap-3">
-                <div className="bg-brand-teal/10 w-12 h-12 rounded-lg flex items-center justify-center">
+                <div className="bg-brand-teal/[0.08] w-12 h-12 rounded-xl flex items-center justify-center">
                   <Award className="w-6 h-6 text-brand-teal" />
                 </div>
                 <div>
-                  <div className="font-semibold text-brand-navy">Licensed</div>
-                  <div className="text-sm text-gray-600">Govt. Certified</div>
+                  <div className="font-semibold text-brand-navy text-sm">Licensed</div>
+                  <div className="text-sm text-brand-gray">Govt. Certified</div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="bg-brand-orange/10 w-12 h-12 rounded-lg flex items-center justify-center">
+                <div className="bg-brand-orange/[0.08] w-12 h-12 rounded-xl flex items-center justify-center">
                   <Award className="w-6 h-6 text-brand-orange" />
                 </div>
                 <div>
-                  <div className="font-semibold text-brand-navy">ISO 9001</div>
-                  <div className="text-sm text-gray-600">Quality Certified</div>
+                  <div className="font-semibold text-brand-navy text-sm">ISO 9001</div>
+                  <div className="text-sm text-brand-gray">Quality Certified</div>
                 </div>
               </div>
             </div>
@@ -120,16 +121,16 @@ const About = () => {
         </div>
 
         {/* Mission & Vision */}
-        <div className="grid md:grid-cols-2 gap-8 mb-20">
+        <div className="grid md:grid-cols-2 gap-6 mb-20">
           {/* Mission */}
-          <div className="bg-gradient-to-br from-brand-cream to-white rounded-3xl p-8 lg:p-12 border-2 border-brand-orange/20 hover:border-brand-orange transition-colors duration-300">
-            <div className="bg-brand-orange w-16 h-16 rounded-xl flex items-center justify-center mb-6">
-              <Target className="w-8 h-8 text-white" />
+          <div className="bg-gray-50/80 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-brand-orange/20 transition-all duration-300 hover:shadow-lg hover:shadow-brand-orange/[0.03]">
+            <div className="bg-gradient-to-br from-brand-orange to-orange-500 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand-orange/20">
+              <Target className="w-7 h-7 text-white" />
             </div>
-            <h3 className="font-display text-3xl font-bold text-brand-navy mb-4">
+            <h3 className="font-display text-2xl font-bold text-brand-navy mb-4 tracking-tight">
               Our Mission
             </h3>
-            <p className="font-body text-lg text-gray-700 leading-relaxed">
+            <p className="font-body text-[15px] text-brand-gray leading-relaxed">
               To provide world-class moving services that prioritize customer satisfaction, 
               safety, and affordability. We aim to set new standards in the relocation industry 
               through innovation, professionalism, and genuine care for our customers' needs.
@@ -137,14 +138,14 @@ const About = () => {
           </div>
 
           {/* Vision */}
-          <div className="bg-gradient-to-br from-brand-cream to-white rounded-3xl p-8 lg:p-12 border-2 border-brand-teal/20 hover:border-brand-teal transition-colors duration-300">
-            <div className="bg-brand-teal w-16 h-16 rounded-xl flex items-center justify-center mb-6">
-              <Eye className="w-8 h-8 text-white" />
+          <div className="bg-gray-50/80 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-brand-teal/20 transition-all duration-300 hover:shadow-lg hover:shadow-brand-teal/[0.03]">
+            <div className="bg-gradient-to-br from-brand-teal to-teal-500 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand-teal/20">
+              <Eye className="w-7 h-7 text-white" />
             </div>
-            <h3 className="font-display text-3xl font-bold text-brand-navy mb-4">
+            <h3 className="font-display text-2xl font-bold text-brand-navy mb-4 tracking-tight">
               Our Vision
             </h3>
-            <p className="font-body text-lg text-gray-700 leading-relaxed">
+            <p className="font-body text-[15px] text-brand-gray leading-relaxed">
               To be India's most trusted and customer-centric moving company, expanding our 
               services across the nation while maintaining the personal touch and reliability 
               that our customers have come to expect from us.
@@ -153,20 +154,20 @@ const About = () => {
         </div>
 
         {/* Equipment Showcase */}
-        <div className="mt-24">
+        <div className="mt-20">
           <div className="text-center mb-12">
-            <h3 className="font-display text-4xl font-bold text-brand-navy mb-4">
+            <h3 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 tracking-tight">
               Our Fleet & Equipment
             </h3>
-            <p className="font-body text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="font-body text-[15px] text-brand-gray max-w-2xl mx-auto leading-relaxed">
               Modern, well-maintained vehicles and professional equipment ensure 
               safe transportation of your belongings.
             </p>
           </div>
 
-          <div className="relative">
+          <div className="relative max-w-4xl mx-auto">
             {/* Main carousel container */}
-            <div className="overflow-hidden rounded-2xl">
+            <div className="overflow-hidden rounded-3xl">
               <div
                 className="flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -176,17 +177,17 @@ const About = () => {
                     key={index}
                     className="w-full flex-shrink-0"
                   >
-                    <div className="rounded-2xl overflow-hidden shadow-lg">
+                    <div className="rounded-3xl overflow-hidden shadow-sm border border-gray-100">
                       <img
                         src={card.image}
                         alt={card.alt}
-                        className="w-full h-64 object-cover"
+                        className="w-full h-72 object-cover"
                       />
-                      <div className="p-6 bg-white">
-                        <h4 className="font-display text-xl font-bold text-brand-navy mb-2">
+                      <div className="p-7 bg-white">
+                        <h4 className="font-display text-xl font-bold text-brand-navy mb-2 tracking-tight">
                           {card.title}
                         </h4>
-                        <p className="font-body text-gray-600">
+                        <p className="font-body text-brand-gray text-[15px]">
                           {card.description}
                         </p>
                       </div>
@@ -199,13 +200,13 @@ const About = () => {
             {/* Navigation Buttons */}
             <button
               onClick={() => setCurrentSlide((prev) => (prev - 1 + equipmentCards.length) % equipmentCards.length)}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 md:-translate-x-16 z-10 bg-brand-navy text-white p-2 md:p-3 rounded-full hover:bg-brand-navy/80 transition-colors"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 backdrop-blur-sm text-brand-navy w-10 h-10 rounded-2xl hover:bg-white shadow-lg transition-all duration-300 flex items-center justify-center border border-gray-100"
             >
               ←
             </button>
             <button
               onClick={() => setCurrentSlide((prev) => (prev + 1) % equipmentCards.length)}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 md:translate-x-16 z-10 bg-brand-navy text-white p-2 md:p-3 rounded-full hover:bg-brand-navy/80 transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 backdrop-blur-sm text-brand-navy w-10 h-10 rounded-2xl hover:bg-white shadow-lg transition-all duration-300 flex items-center justify-center border border-gray-100"
             >
               →
             </button>
@@ -216,10 +217,10 @@ const About = () => {
                 <button
                   key={index}
                   onClick={() => setCurrentSlide(index)}
-                  className={`w-2 h-2 rounded-full transition-colors ${
+                  className={`h-2 rounded-full transition-all duration-500 ${
                     index === currentSlide
-                      ? "bg-brand-navy"
-                      : "bg-gray-300 hover:bg-gray-400"
+                      ? "bg-brand-orange w-7"
+                      : "bg-gray-200 hover:bg-gray-300 w-2"
                   }`}
                 />
               ))}

@@ -50,31 +50,35 @@ const faqs = [
 
 const FAQ = () => {
   return (
-    <section className="py-12 lg:py-16 bg-white">
+    <section className="py-20 lg:py-28 bg-white">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 bg-brand-orange/[0.08] rounded-full px-4 py-1.5 mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.15em] text-brand-orange">FAQ</p>
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-[44px] font-bold text-brand-navy mb-5 leading-[1.1] tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="font-body text-lg md:text-xl text-gray-600">
+          <p className="font-body text-base md:text-lg text-brand-gray leading-relaxed max-w-2xl mx-auto">
             Got questions? We've got answers. Find everything you need to know about our moving services.
           </p>
         </div>
 
         {/* FAQ Accordion */}
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="space-y-3">
             {faqs.map((faq, index) => (
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="bg-brand-cream border-2 border-gray-100 rounded-xl px-6 hover:border-brand-orange transition-colors duration-300"
+                className="bg-gray-50/80 border border-gray-100 rounded-2xl px-6 hover:border-brand-orange/20 hover:bg-gray-50 transition-all duration-300"
               >
-                <AccordionTrigger className="font-display text-lg md:text-xl font-semibold text-brand-navy hover:text-brand-orange py-5 hover:no-underline">
+                <AccordionTrigger className="font-display text-[17px] md:text-lg font-semibold text-brand-navy hover:text-brand-orange py-5 hover:no-underline tracking-tight">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="font-body text-gray-700 text-base md:text-lg leading-relaxed pb-5">
+                <AccordionContent className="font-body text-brand-gray text-[15px] md:text-base leading-relaxed pb-5">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -83,16 +87,16 @@ const FAQ = () => {
         </div>
 
         {/* Still Have Questions CTA */}
-        <div className="mt-10 text-center bg-gradient-to-r from-brand-teal/10 to-brand-orange/10 rounded-3xl p-6 lg:p-8 max-w-4xl mx-auto border-2 border-brand-teal/20">
-          <h3 className="font-display text-2xl md:text-3xl font-bold text-brand-navy mb-4">
+        <div className="mt-14 text-center bg-gradient-to-br from-gray-50 to-white rounded-3xl p-7 lg:p-10 max-w-3xl mx-auto border border-gray-100">
+          <h3 className="font-display text-2xl md:text-3xl font-bold text-brand-navy mb-4 tracking-tight">
             Still Have Questions?
           </h3>
-          <p className="font-body text-lg text-gray-600 mb-4">
+          <p className="font-body text-lg text-brand-gray mb-6">
             Our team is here to help 24/7. Get in touch and we'll answer all your queries.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
-              className="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-navy/90 text-white font-semibold px-8 py-4 rounded-lg transition-all duration-200 hover:scale-105"
+              className="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-navy/90 text-white font-semibold px-7 py-3.5 rounded-2xl transition-all duration-300 hover:scale-[1.02] text-[15px]"
               onClick={() => window.location.href = "tel:+919876543210"}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -101,7 +105,7 @@ const FAQ = () => {
               Call Us Now
             </button>
             <button
-              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#25D366]/90 text-white font-semibold px-8 py-4 rounded-lg transition-all duration-200 hover:scale-105"
+              className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#25D366]/90 text-white font-semibold px-7 py-3.5 rounded-2xl transition-all duration-300 hover:scale-[1.02] text-[15px]"
               onClick={() => window.open('https://wa.me/919876543210?text=Hi,%20I%20have%20some%20questions%20about%20your%20services', '_blank')}
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">

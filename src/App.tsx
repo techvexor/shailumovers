@@ -20,7 +20,7 @@ const ContactUsPage = lazy(() => import("./pages/ContactUsPage"));
 
 function App() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-brand-orange border-t-transparent rounded-full animate-spin" /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-white"><div className="w-8 h-8 border-3 border-brand-orange border-t-transparent rounded-full animate-spin" /></div>}>
       <Routes>
         <Route path="/" element={<Home />} />
         {/* Service Pages */}

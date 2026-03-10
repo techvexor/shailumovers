@@ -71,8 +71,8 @@ module.exports = {
   			}
   		},
   		fontFamily: {
-  			display: ['Fraunces', 'serif'],
-  			body: ['Manrope', 'sans-serif'],
+  			display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+  			body: ['DM Sans', 'system-ui', 'sans-serif'],
   			mono: ['JetBrains Mono', 'monospace']
   		},
   		borderRadius: {

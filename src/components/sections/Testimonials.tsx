@@ -63,49 +63,53 @@ const Testimonials = () => {
   const currentTestimonial = testimonials[currentIndex];
 
   return (
-    <section id="testimonials" className="py-24 lg:py-32">
+    <section id="testimonials" className="py-20 lg:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 bg-white/[0.08] rounded-full px-4 py-1.5 mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.15em] text-brand-orange">Customer Stories</p>
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-[44px] font-bold text-white mb-5 leading-[1.1] tracking-tight">
             What Our Customers Say
           </h2>
-          <p className="font-body text-lg md:text-xl text-gray-200">
+          <p className="font-body text-base md:text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto">
             Don't just take our word for it—hear from families and businesses who trusted us with their moves.
           </p>
         </div>
 
-        {/* Main Testimonial Card - Smaller */}
+        {/* Main Testimonial Card */}
         <div className="max-w-2xl mx-auto">
-          <Card className="bg-white/95 backdrop-blur-sm border-none shadow-xl">
-            <CardContent className="p-6 lg:p-8">
+          <Card className="bg-white/[0.97] backdrop-blur-xl border-none shadow-2xl shadow-black/[0.08] rounded-3xl">
+            <CardContent className="p-7 lg:p-9">
               {/* Quote Icon */}
-              <Quote className="w-10 h-10 text-brand-orange/20 mb-4" />
+              <Quote className="w-10 h-10 text-brand-orange/15 mb-5" />
 
               {/* Stars */}
-              <div className="flex gap-1 mb-4">
+              <div className="flex gap-1 mb-5">
                 {[...Array(currentTestimonial.rating)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-brand-orange text-brand-orange" />
                 ))}
               </div>
 
               {/* Testimonial Text */}
-              <p className="font-body text-base md:text-lg text-gray-700 leading-relaxed mb-6 italic">
+              <p className="font-body text-base md:text-lg text-brand-charcoal leading-relaxed mb-7 italic">
                 "{currentTestimonial.text}"
               </p>
 
               {/* Customer Info */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3.5">
                 <img
                   src={currentTestimonial.image}
                   alt={currentTestimonial.name}
-                  className="w-12 h-12 rounded-full object-cover border-2 border-brand-orange/20"
+                  className="w-12 h-12 rounded-2xl object-cover border-2 border-brand-orange/10"
                 />
                 <div>
-                  <div className="font-display text-base font-bold text-brand-navy">
+                  <div className="font-display text-[15px] font-bold text-brand-navy">
                     {currentTestimonial.name}
                   </div>
-                  <div className="font-body text-sm text-gray-600">
+                  <div className="font-body text-sm text-brand-gray">
                     {currentTestimonial.location}
                   </div>
                 </div>
@@ -118,10 +122,10 @@ const Testimonials = () => {
             <Button
               variant="outline"
               size="icon"
-              className="w-12 h-12 rounded-full bg-white/10 border-white/20 text-white hover:bg-white hover:text-brand-navy transition-all duration-300"
+              className="w-11 h-11 rounded-2xl bg-white/[0.08] border-white/[0.12] text-white hover:bg-white hover:text-brand-navy transition-all duration-300"
               onClick={prevTestimonial}
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-5 h-5" />
             </Button>
 
             {/* Dots */}
@@ -130,10 +134,10 @@ const Testimonials = () => {
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  className={`h-2.5 rounded-full transition-all duration-500 ${
                     index === currentIndex
                       ? "bg-brand-orange w-8"
-                      : "bg-white/30 hover:bg-white/50"
+                      : "bg-white/20 w-2.5 hover:bg-white/40"
                   }`}
                 />
               ))}
@@ -142,10 +146,10 @@ const Testimonials = () => {
             <Button
               variant="outline"
               size="icon"
-              className="w-12 h-12 rounded-full bg-white/10 border-white/20 text-white hover:bg-white hover:text-brand-navy transition-all duration-300"
+              className="w-11 h-11 rounded-2xl bg-white/[0.08] border-white/[0.12] text-white hover:bg-white hover:text-brand-navy transition-all duration-300"
               onClick={nextTestimonial}
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-5 h-5" />
             </Button>
           </div>
         </div>
@@ -153,20 +157,20 @@ const Testimonials = () => {
         {/* Stats Below */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-4xl mx-auto">
           <div className="text-center">
-            <div className="font-display text-4xl font-bold text-brand-orange mb-2">4.9/5</div>
-            <div className="font-body text-white/80">Average Rating</div>
+            <div className="font-display text-4xl font-bold text-brand-orange mb-2 tracking-tight">4.9/5</div>
+            <div className="font-body text-white/60 text-sm">Average Rating</div>
           </div>
           <div className="text-center">
-            <div className="font-display text-4xl font-bold text-brand-orange mb-2">500+</div>
-            <div className="font-body text-white/80">Happy Customers</div>
+            <div className="font-display text-4xl font-bold text-brand-orange mb-2 tracking-tight">500+</div>
+            <div className="font-body text-white/60 text-sm">Happy Customers</div>
           </div>
           <div className="text-center">
-            <div className="font-display text-4xl font-bold text-brand-orange mb-2">98%</div>
-            <div className="font-body text-white/80">Satisfaction Rate</div>
+            <div className="font-display text-4xl font-bold text-brand-orange mb-2 tracking-tight">98%</div>
+            <div className="font-body text-white/60 text-sm">Satisfaction Rate</div>
           </div>
           <div className="text-center">
-            <div className="font-display text-4xl font-bold text-brand-orange mb-2">450+</div>
-            <div className="font-body text-white/80">5-Star Reviews</div>
+            <div className="font-display text-4xl font-bold text-brand-orange mb-2 tracking-tight">450+</div>
+            <div className="font-body text-white/60 text-sm">5-Star Reviews</div>
           </div>
         </div>
       </div>

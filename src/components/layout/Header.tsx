@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, Phone, X, ChevronDown, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "react-router-dom";
@@ -7,7 +7,14 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const serviceLinks = [
     { name: "Home Shifting", href: "/home-shifting" },
@@ -27,23 +34,30 @@ const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+      <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          scrolled
+            ? "bg-white/95 backdrop-blur-xl shadow-lg shadow-black/[0.03] border-b border-gray-100"
+            : "bg-white/80 backdrop-blur-sm border-b border-transparent"
+        }`}>
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-[72px]">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <Link to="/" className="flex items-center">
-                <span className="text-3xl font-display font-bold text-brand-navy">
-                  Shailu Movers
+              <Link to="/" className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-orange to-orange-600 flex items-center justify-center shadow-lg shadow-brand-orange/20">
+                  <span className="text-white font-display font-bold text-lg">S</span>
+                </div>
+                <span className="text-2xl font-display font-bold text-brand-navy tracking-tight">
+                  Shailu<span className="text-brand-orange">.</span>
                 </span>
               </Link>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-6">
+            <nav className="hidden lg:flex items-center gap-1">
               <Link
                 to="/"
-                className="text-sm font-body font-medium text-brand-charcoal hover:text-brand-orange transition-colors duration-200"
+                className="px-4 py-2 text-[13px] font-body font-medium text-brand-charcoal hover:text-brand-orange rounded-lg hover:bg-brand-cream/80 transition-all duration-200"
               >
                 Home
               </Link>
@@ -54,7 +68,7 @@ const Header = () => {
                 onMouseEnter={() => setServicesDropdown(true)}
                 onMouseLeave={() => setServicesDropdown(false)}
               >
-                <button className="flex items-center gap-1 text-sm font-body font-medium text-brand-charcoal hover:text-brand-orange transition-colors duration-200">
+                <button className="flex items-center gap-1 px-4 py-2 text-[13px] font-body font-medium text-brand-charcoal hover:text-brand-orange rounded-lg hover:bg-brand-cream/80 transition-all duration-200">
                   Services
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-200 ${servicesDropdown ? "rotate-180" : ""}`}
@@ -62,10 +76,10 @@ const Header = () => {
                 </button>
 
                 {servicesDropdown && (
-                  <div className="absolute top-full left-0 mt-1 w-64 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50 animate-fade-up">
+                  <div className="absolute top-full left-0 mt-2 w-60 bg-white rounded-2xl shadow-xl shadow-black/[0.08] border border-gray-100/80 py-2 z-50 animate-fade-up">
                     <Link
                       to="/services"
-                      className="flex items-center justify-between px-4 py-2.5 text-sm font-body font-semibold text-brand-navy hover:bg-brand-cream hover:text-brand-orange transition-colors border-b border-gray-100"
+                      className="flex items-center justify-between px-4 py-2.5 text-[13px] font-body font-semibold text-brand-navy hover:bg-brand-cream hover:text-brand-orange transition-colors border-b border-gray-50 mx-2 rounded-lg"
                     >
                       All Services
                       <ArrowRight className="w-4 h-4" />
@@ -74,7 +88,7 @@ const Header = () => {
                       <Link
                         key={link.name}
                         to={link.href}
-                        className="block px-4 py-2.5 text-sm font-body text-brand-charcoal hover:bg-brand-cream hover:text-brand-orange transition-colors"
+                        className="block px-4 py-2.5 text-[13px] font-body text-brand-charcoal hover:bg-brand-cream hover:text-brand-orange transition-colors mx-2 rounded-lg"
                       >
                         {link.name}
                       </Link>
@@ -87,7 +101,7 @@ const Header = () => {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className="text-sm font-body font-medium text-brand-charcoal hover:text-brand-orange transition-colors duration-200"
+                  className="px-4 py-2 text-[13px] font-body font-medium text-brand-charcoal hover:text-brand-orange rounded-lg hover:bg-brand-cream/80 transition-all duration-200"
                 >
                   {item.name}
                 </Link>
@@ -95,7 +109,24 @@ const Header = () => {
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center space-x-3">
+            <div className="hidden lg:flex items-center gap-3">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-brand-charcoal hover:text-brand-orange font-medium text-[13px] gap-1.5"
+                onClick={() => (window.location.href = "tel:+917011638761")}
+              >
+                <Phone className="w-3.5 h-3.5" />
+                +91 7011638761
+              </Button>
+              <Button
+                size="sm"
+                className="bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold h-10 px-5 text-[13px] shadow-lg shadow-brand-orange/20 hover:shadow-brand-orange/30 transition-all duration-300 rounded-xl"
+                onClick={() => navigate("/get-quote")}
+              >
+                Get Free Quote
+                <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
             </div>
 
             {/* Mobile menu button */}

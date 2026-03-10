@@ -72,7 +72,7 @@ const Hero = () => {
   }, [nextSlide]);
 
   return (
-    <section className="relative w-full h-[100dvh] min-h-[580px] overflow-hidden">
+    <section className="relative w-full h-[100dvh] min-h-[600px] overflow-hidden">
       {/* Full-screen Image Slides */}
       {slides.map((slide, index) => (
         <div
@@ -80,7 +80,7 @@ const Hero = () => {
           className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out will-change-transform"
           style={{
             opacity: currentSlide === index ? 1 : 0,
-            transform: currentSlide === index ? "scale(1)" : "scale(1.05)",
+            transform: currentSlide === index ? "scale(1)" : "scale(1.08)",
           }}
         >
           <img
@@ -94,21 +94,21 @@ const Hero = () => {
       ))}
 
       {/* Multi-layer Gradient Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20 z-[1]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 z-[1]" />
 
       {/* Main Content */}
       <div className="relative z-10 flex items-center h-full w-full">
         <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 max-w-[1440px] mx-auto">
-          <div className="max-w-[92%] sm:max-w-xl md:max-w-2xl lg:max-w-2xl xl:max-w-3xl space-y-4 sm:space-y-5 md:space-y-6 lg:space-y-7">
+          <div className="max-w-[92%] sm:max-w-xl md:max-w-2xl lg:max-w-2xl xl:max-w-3xl space-y-5 sm:space-y-6 md:space-y-7">
 
             {/* Location Badge */}
             <div
               key={`badge-${textKey}`}
-              className="inline-flex items-center gap-2 sm:gap-2.5 bg-white/10 backdrop-blur-md border border-white/25 rounded-full px-3.5 py-1.5 sm:px-5 sm:py-2 animate-fade-up"
+              className="inline-flex items-center gap-2.5 bg-white/[0.08] backdrop-blur-xl border border-white/[0.15] rounded-full px-4 py-2 sm:px-5 sm:py-2.5 animate-fade-up"
             >
-              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-brand-orange animate-pulse" />
-              <span className="font-body text-[11px] sm:text-xs md:text-sm text-white/90 tracking-widest uppercase font-medium">
+              <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse" />
+              <span className="font-body text-[11px] sm:text-xs text-white/80 tracking-[0.15em] uppercase font-medium">
                 Now Serving {slides[currentSlide].location}
               </span>
             </div>
@@ -116,8 +116,7 @@ const Hero = () => {
             {/* Headline */}
             <h1
               key={`title-${textKey}`}
-              className="font-display text-[28px] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[82px] font-extrabold text-white leading-[1.08] sm:leading-[1.05] tracking-tight animate-fade-up"
-              style={{ textShadow: "0 4px 32px rgba(0,0,0,0.5)" }}
+              className="font-display text-[32px] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.05] tracking-[-0.03em] animate-fade-up"
             >
               {slides[currentSlide].tagline}
             </h1>
@@ -125,22 +124,23 @@ const Hero = () => {
             {/* Accent line */}
             <div
               key={`line-${textKey}`}
-              className="w-12 sm:w-16 md:w-20 h-1 bg-brand-orange rounded-full animate-fade-up"
+              className="w-16 sm:w-20 h-1 rounded-full animate-fade-up"
+              style={{ background: "linear-gradient(90deg, hsl(24 95% 53%), hsl(174 72% 40%))" }}
             />
 
             {/* Subtext */}
             <p
               key={`sub-${textKey}`}
-              className="font-body text-sm sm:text-base md:text-lg lg:text-xl text-white/75 max-w-[90%] sm:max-w-md md:max-w-lg leading-relaxed animate-fade-up"
+              className="font-body text-[15px] sm:text-base md:text-lg lg:text-xl text-white/60 max-w-[90%] sm:max-w-md md:max-w-lg leading-relaxed animate-fade-up"
             >
               {slides[currentSlide].subtitle}
             </p>
 
-            {/* CTA Buttons — stack on mobile, row on sm+ */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-1 sm:pt-2 animate-fade-up">
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 animate-fade-up">
               <Button
                 size="lg"
-                className="bg-brand-orange hover:bg-brand-orange/90 text-white font-bold h-12 sm:h-14 px-6 sm:px-9 text-sm sm:text-base shadow-2xl shadow-orange-500/40 hover:shadow-orange-500/60 transition-all duration-300 hover:scale-105 group rounded-full tracking-wide w-full sm:w-auto justify-center"
+                className="bg-brand-orange hover:bg-brand-orange/90 text-white font-bold h-13 sm:h-14 px-7 sm:px-9 text-sm sm:text-[15px] shadow-2xl shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 hover:scale-[1.02] group rounded-2xl tracking-wide w-full sm:w-auto justify-center"
                 onClick={() =>
                   document
                     .getElementById("quote-form")
@@ -153,7 +153,7 @@ const Hero = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-white/30 bg-white/5 text-white hover:bg-white hover:text-brand-navy font-semibold h-12 sm:h-14 px-6 sm:px-9 text-sm sm:text-base transition-all duration-300 rounded-full backdrop-blur-sm tracking-wide w-full sm:w-auto justify-center"
+                className="border-2 border-white/20 bg-white/[0.05] text-white hover:bg-white hover:text-brand-navy font-semibold h-13 sm:h-14 px-7 sm:px-9 text-sm sm:text-[15px] transition-all duration-300 rounded-2xl backdrop-blur-sm w-full sm:w-auto justify-center"
                 onClick={() => (window.location.href = "tel:+917011638761")}
               >
                 <Phone className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
@@ -162,23 +162,22 @@ const Hero = () => {
             </div>
 
             {/* Stats Row */}
-            <div className="flex items-center gap-3 sm:gap-4 md:gap-6 pt-2 sm:pt-4 animate-fade-up">
+            <div className="flex items-center gap-4 sm:gap-5 md:gap-8 pt-3 sm:pt-6 animate-fade-up">
               {stats.map((stat, i) => (
-                <div key={i} className="flex items-center gap-1.5 sm:gap-2.5">
+                <div key={i} className="flex items-center gap-2 sm:gap-3">
                   {i > 0 && (
-                    <div className="w-px h-6 sm:h-8 bg-white/15 mr-1 sm:mr-2" />
+                    <div className="w-px h-8 sm:h-10 bg-white/10 mr-2" />
                   )}
                   <div
-                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ background: "rgba(255,107,53,0.15)", border: "1px solid rgba(255,107,53,0.3)" }}
+                    className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-white/[0.08] border border-white/[0.1]"
                   >
-                    <stat.icon className="w-3 h-3 sm:w-4 sm:h-4 text-brand-orange" />
+                    <stat.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange" />
                   </div>
                   <div>
                     <div className="font-display text-sm sm:text-base md:text-lg font-bold text-white leading-tight">
                       {stat.value}
                     </div>
-                    <div className="font-body text-[8px] sm:text-[10px] text-white/50 uppercase tracking-widest">
+                    <div className="font-body text-[9px] sm:text-[10px] text-white/40 uppercase tracking-[0.15em]">
                       {stat.label}
                     </div>
                   </div>
@@ -190,36 +189,36 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Navigation Arrows — hidden on mobile */}
+      {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-2 md:left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hidden sm:flex items-center justify-center text-white hover:bg-white/25 hover:border-white/40 transition-all duration-300 hover:scale-110"
+        className="absolute left-3 md:left-6 lg:left-10 top-1/2 -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white/[0.08] backdrop-blur-xl border border-white/[0.12] hidden sm:flex items-center justify-center text-white hover:bg-white/20 hover:border-white/25 transition-all duration-300"
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+        <ChevronLeft className="w-5 h-5" />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-2 md:right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hidden sm:flex items-center justify-center text-white hover:bg-white/25 hover:border-white/40 transition-all duration-300 hover:scale-110"
+        className="absolute right-3 md:right-6 lg:right-10 top-1/2 -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white/[0.08] backdrop-blur-xl border border-white/[0.12] hidden sm:flex items-center justify-center text-white hover:bg-white/20 hover:border-white/25 transition-all duration-300"
         aria-label="Next slide"
       >
-        <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+        <ChevronRight className="w-5 h-5" />
       </button>
 
-      {/* Slide Indicators — responsive */}
-      <div className="absolute bottom-5 sm:bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-4">
+      {/* Slide Indicators */}
+      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 sm:gap-4">
         {slides.map((slide, index) => (
           <button
             key={index}
             onClick={() => goToSlide(index)}
-            className="group flex flex-col items-center gap-1 sm:gap-2"
+            className="group flex flex-col items-center gap-1.5 sm:gap-2"
             aria-label={`Go to ${slide.location}`}
           >
             <span
-              className={`font-body text-[8px] sm:text-[10px] uppercase tracking-widest transition-all duration-300 hidden sm:block ${
+              className={`font-body text-[9px] sm:text-[10px] uppercase tracking-[0.15em] transition-all duration-300 hidden sm:block ${
                 currentSlide === index
-                  ? "text-white opacity-100"
-                  : "text-white/0 opacity-0 group-hover:text-white/60 group-hover:opacity-100"
+                  ? "text-white/90 opacity-100"
+                  : "text-white/0 opacity-0 group-hover:text-white/50 group-hover:opacity-100"
               }`}
             >
               {slide.location}
@@ -227,20 +226,20 @@ const Hero = () => {
             <span
               className={`block rounded-full transition-all duration-500 ${
                 currentSlide === index
-                  ? "w-7 sm:w-10 h-[3px] bg-brand-orange"
-                  : "w-2 sm:w-3 h-[3px] bg-white/35 group-hover:bg-white/60"
+                  ? "w-8 sm:w-10 h-[3px] bg-brand-orange"
+                  : "w-2.5 sm:w-3 h-[3px] bg-white/25 group-hover:bg-white/50"
               }`}
             />
           </button>
         ))}
       </div>
 
-      {/* Scroll Indicator — desktop only */}
-      <div className="absolute bottom-10 right-8 z-20 hidden lg:flex flex-col items-center gap-2">
-        <div className="w-5 h-9 border-2 border-white/25 rounded-full flex justify-center pt-2">
-          <div className="w-1 h-2 bg-white/50 rounded-full animate-bounce" />
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-10 right-10 z-20 hidden lg:flex flex-col items-center gap-2">
+        <div className="w-5 h-9 border-2 border-white/20 rounded-full flex justify-center pt-2">
+          <div className="w-1 h-2 bg-white/40 rounded-full animate-bounce" />
         </div>
-        <span className="font-body text-[9px] text-white/35 uppercase tracking-widest">
+        <span className="font-body text-[9px] text-white/30 uppercase tracking-[0.2em]">
           Scroll
         </span>
       </div>

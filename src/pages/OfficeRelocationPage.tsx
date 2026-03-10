@@ -96,12 +96,12 @@ const OfficeRelocationPage = () => {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-6">
                 Seamless Office Transitions
               </h2>
-              <p className="font-body text-lg text-gray-600 mb-4 leading-relaxed">
+              <p className="font-body text-base text-gray-500 mb-4 leading-relaxed">
                 Relocating an office is more than moving furniture. It requires
                 meticulous planning, specialized handling of sensitive equipment,
                 and coordination to ensure business continuity.
               </p>
-              <p className="font-body text-lg text-gray-600 mb-6 leading-relaxed">
+              <p className="font-body text-base text-gray-500 mb-6 leading-relaxed">
                 Our dedicated corporate moving team has relocated 100+ offices
                 across Delhi NCR, from small startups to large enterprises. We
                 understand the urgency and handle every detail.
@@ -143,10 +143,10 @@ const OfficeRelocationPage = () => {
       <section className="py-16 lg:py-20 bg-gradient-to-br from-brand-cream via-white to-brand-cream">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Why Choose Us for Office Relocation
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               Specialized corporate moving expertise that keeps your business
               running.
             </p>
@@ -182,7 +182,7 @@ const OfficeRelocationPage = () => {
       <section className="py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Our 3-Step Corporate Move Process
             </h2>
           </div>

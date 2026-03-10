@@ -118,10 +118,10 @@ const ServiceAreasPage = () => {
       <section className="py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Delhi NCR Coverage
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               We operate across the entire Delhi NCR region with dedicated teams
               in each city.
             </p>
@@ -191,7 +191,7 @@ const ServiceAreasPage = () => {
               <h2 className="font-display text-3xl font-bold text-brand-navy mb-3">
                 Pan-India Coverage
               </h2>
-              <p className="font-body text-lg text-gray-600">
+              <p className="font-body text-base text-gray-500">
                 Beyond Delhi NCR, we provide long-distance moving services to
                 major cities across India.
               </p>

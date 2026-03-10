@@ -33,20 +33,27 @@ const features = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="py-12 lg:py-16 bg-gradient-to-br from-brand-cream via-white to-brand-cream">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section className="py-20 lg:py-28 bg-gradient-to-b from-gray-50/80 to-white relative overflow-hidden">
+      {/* Subtle background decoration */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-orange/[0.02] rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+      
+      <div className="container mx-auto px-4 lg:px-8 relative">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-brand-navy mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 bg-brand-orange/[0.08] rounded-full px-4 py-1.5 mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+            <p className="font-body text-xs font-semibold uppercase tracking-[0.15em] text-brand-orange">Our Advantages</p>
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-[44px] font-bold text-brand-navy mb-5 leading-[1.1] tracking-tight">
             Why Choose Shailu Movers?
           </h2>
-          <p className="font-body text-lg md:text-xl text-gray-600">
+          <p className="font-body text-base md:text-lg text-brand-gray leading-relaxed max-w-2xl mx-auto">
             We're not just movers—we're your trusted partners in making every transition smooth and worry-free.
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
@@ -54,31 +61,29 @@ const WhyChooseUs = () => {
                 key={index}
                 className="relative group"
               >
-                {/* Number Background */}
-                <div className="absolute -top-4 -left-4 font-display text-8xl font-bold text-brand-orange/10 group-hover:text-brand-orange/20 transition-colors duration-300">
-                  {feature.number}
-                </div>
-
                 {/* Content */}
-                <div className="relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-brand-orange">
+                <div className="relative bg-white rounded-2xl p-7 shadow-sm hover:shadow-xl hover:shadow-brand-orange/[0.05] transition-all duration-500 hover:-translate-y-1.5 border border-gray-100 hover:border-brand-orange/20">
+                  {/* Step Number */}
+                  <span className="absolute top-5 right-5 font-display text-5xl font-bold text-gray-100 group-hover:text-brand-orange/10 transition-colors duration-300">{feature.number}</span>
+                  
                   {/* Icon */}
-                  <div className="bg-gradient-to-br from-brand-orange to-orange-600 w-16 h-16 rounded-xl flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <Icon className="w-8 h-8 text-white" />
+                  <div className="bg-gradient-to-br from-brand-orange to-orange-500 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-brand-orange/20 group-hover:scale-105 transition-transform duration-300">
+                    <Icon className="w-7 h-7 text-white" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-display text-2xl font-bold text-brand-navy mb-3">
+                  <h3 className="font-display text-xl font-bold text-brand-navy mb-3 tracking-tight">
                     {feature.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="font-body text-gray-600 mb-4 leading-relaxed">
+                  <p className="font-body text-brand-gray mb-5 leading-relaxed text-[15px]">
                     {feature.description}
                   </p>
 
                   {/* Highlight */}
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal/10 rounded-full">
-                    <div className="w-2 h-2 bg-brand-teal rounded-full animate-pulse"></div>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-brand-teal/[0.08] rounded-xl">
+                    <div className="w-1.5 h-1.5 bg-brand-teal rounded-full animate-pulse"></div>
                     <span className="font-body font-semibold text-brand-teal text-sm">
                       {feature.highlight}
                     </span>

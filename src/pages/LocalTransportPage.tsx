@@ -91,10 +91,10 @@ const LocalTransportPage = () => {
             <div className="inline-block bg-green-50 text-green-600 font-semibold px-4 py-2 rounded-full text-sm mb-4">
               OUR FLEET
             </div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Right Vehicle for Every Need
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               Choose from our diverse fleet of well-maintained vehicles, each
               suited for different load sizes.
             </p>
@@ -156,7 +156,7 @@ const LocalTransportPage = () => {
       <section className="py-16 lg:py-20 bg-gradient-to-br from-brand-cream via-white to-brand-cream">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Why Our Transport is Different
             </h2>
           </div>

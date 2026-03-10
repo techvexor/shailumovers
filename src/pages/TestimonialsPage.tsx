@@ -134,7 +134,7 @@ const TestimonialsPage = () => {
       <section className="py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               What Our Customers Say
             </h2>
           </div>
@@ -207,7 +207,7 @@ const TestimonialsPage = () => {
             <h2 className="font-display text-3xl font-bold text-brand-navy mb-3">
               Loved Our Service?
             </h2>
-            <p className="font-body text-lg text-gray-600 mb-6">
+            <p className="font-body text-base text-gray-500 mb-6">
               We'd love to hear your experience! Your review helps other families
               find reliable moving services.
             </p>

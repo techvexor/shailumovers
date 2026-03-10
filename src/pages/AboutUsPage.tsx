@@ -116,7 +116,7 @@ const AboutUsPage = () => {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-6">
                 Trusted Moving Partners Since 2008
               </h2>
-              <div className="space-y-4 font-body text-lg text-gray-600 leading-relaxed">
+              <div className="space-y-4 font-body text-base text-gray-500 leading-relaxed">
                 <p>
                   What started as a small family business with a single truck
                   has grown into one of the most trusted moving companies in the
@@ -207,10 +207,10 @@ const AboutUsPage = () => {
       <section className="py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
               Our Core Values
             </h2>
-            <p className="font-body text-lg text-gray-600">
+            <p className="font-body text-base text-gray-500">
               These values guide every decision we make and every move we
               execute.
             </p>
