@@ -175,7 +175,7 @@ const ServiceAreasPage = () => {
                   >
                     Get Quote for {area.city}
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </a>
+                  </Link>
                 </CardContent>
               </Card>
             ))}

@@ -1,7 +1,6 @@
 import Header from "./layout/Header";
 import Hero from "./sections/Hero";
 import Services from "./sections/Services";
-import WhyChooseUs from "./sections/WhyChooseUs";
 import ProcessTimeline from "./sections/ProcessTimeline";
 import About from "./sections/About";
 
@@ -18,7 +17,6 @@ function Home() {
       <Header />
       <Hero />
       <Services />
-      <WhyChooseUs />
       <ProcessTimeline />
       <About />
       <div className="bg-gradient-to-br from-brand-navy via-[#1e3a5f] to-brand-navy">

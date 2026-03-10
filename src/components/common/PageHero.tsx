@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 interface PageHeroProps {
   title: string;
@@ -39,12 +40,12 @@ const PageHero = ({
         <div className="max-w-3xl">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 mb-6">
-            <a
-              href="/"
+            <Link
+              to="/"
               className="font-body text-sm text-white/70 hover:text-brand-orange transition-colors"
             >
               Home
-            </a>
+            </Link>
             <span className="text-white/40">/</span>
             <span className="font-body text-sm text-brand-orange">
               {breadcrumb}
